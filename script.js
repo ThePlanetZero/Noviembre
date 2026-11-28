@@ -1,5 +1,5 @@
-// --- Countdown: 28 de noviembre de 2026, 2:00 PM PST (UTC-8) ---
-const objetivo = new Date("2026-11-28T14:00:00-08:00").getTime();
+// --- Countdown: 28 de noviembre de 2026, 2:05 PM PST (UTC-8) ---
+const objetivo = new Date("2026-11-28T14:05:00-08:00").getTime();
 
 const el = {
   dias: document.getElementById("dias"),
@@ -10,12 +10,22 @@ const el = {
 
 const pad = n => String(n).padStart(2, "0");
 
+function mostrarDisponible() {
+  document.getElementById("countdown").style.display = "none";
+
+  const seccion = document.getElementById("disponible");
+  seccion.hidden = false;
+
+  // la playlist se carga solo ahora, no antes
+  const iframe = seccion.querySelector("iframe");
+  if (!iframe.src) iframe.src = iframe.dataset.src;
+}
+
 function actualizar() {
   const restante = objetivo - Date.now();
 
   if (restante <= 0) {
-    document.getElementById("countdown").outerHTML =
-      '<div class="countdown-final">¡Ya salió NOVIEMBRE!</div>';
+    mostrarDisponible();
     clearInterval(intervalo);
     return;
   }
