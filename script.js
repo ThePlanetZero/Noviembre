@@ -15,10 +15,6 @@ function mostrarDisponible() {
 
   const seccion = document.getElementById("disponible");
   seccion.hidden = false;
-
-  // la playlist se carga solo ahora, no antes
-  const iframe = seccion.querySelector("iframe");
-  if (!iframe.src) iframe.src = iframe.dataset.src;
 }
 
 function actualizar() {
@@ -76,6 +72,8 @@ btn.addEventListener("click", () => {
   nombre.textContent = playlist[indice];
   audio.play().catch(err => console.error("No se pudo reproducir:", err));
 });
+
+
 
 // cuando termina una canción NO pasa a la siguiente, solo se detiene
 audio.addEventListener("ended", () => btn.classList.remove("sonando"));
